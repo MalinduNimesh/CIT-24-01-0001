@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  movie-app:
+    build: .
+    container_name: movie-app
+    ports:
+      - "3000:3000"
+    environment:
+      - OMDB_API_KEY=${OMDB_API_KEY}
+      - MONGO_URI=mongodb://mongodb:27017/movievault
+      - PORT=3000
+    depends_on:
+      - mongodb
+    restart: unless-stopped
+    networks:
+      - movie-network
+
+  mongodb:
+    image: mongo:7
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - movie-db-data:/data/db
+    restart: unless-stopped
+    networks:
+      - movie-network
+
+networks:
+  movie-network:
+    driver: bridge
+
+volumes:
+  movie-db-data:

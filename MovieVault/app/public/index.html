@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MovieVault</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">🎬 MovieVault</span>
+  <button class="nav-btn active" data-page="page-search">🔍 Search</button>
+  <button class="nav-btn" data-page="page-watched">📜 Watched</button>
+  <button class="nav-btn" data-page="page-favorites">⭐ Favorites</button>
+  <button class="nav-btn" data-page="page-watchlist">🔖 Watchlist</button>
+</nav>
+
+<main>
+
+  <!-- Search Page -->
+  <div id="page-search" class="page active">
+    <div class="stats-bar">
+      <div class="stat-card"><div class="value" id="stat-total">0</div><div class="label">Movies Watched</div></div>
+      <div class="stat-card"><div class="value" id="stat-avg">—</div><div class="label">Avg Rating</div></div>
+      <div class="stat-card"><div class="value" id="stat-fav">0</div><div class="label">Favorites</div></div>
+      <div class="stat-card"><div class="value" id="stat-watchlist">0</div><div class="label">Want to Watch</div></div>
+    </div>
+    <div class="search-bar">
+      <input id="search-input" type="text" placeholder="Search for a movie...">
+      <button id="search-btn" class="btn btn-primary">Search</button>
+    </div>
+    <div id="search-results"></div>
+  </div>
+
+  <!-- Watched Page -->
+  <div id="page-watched" class="page">
+    <h2 style="margin-bottom:16px;">📜 Watched Movies</h2>
+    <div class="filter-bar">
+      <label style="margin:0;color:var(--muted);">Sort:</label>
+      <select id="sort-select">
+        <option value="recent">Recently Added</option>
+        <option value="date">Watch Date</option>
+        <option value="rating">Rating</option>
+      </select>
+      <label style="margin:0;color:var(--muted);">Min Rating:</label>
+      <select id="rating-filter">
+        <option value="">All</option>
+        <option value="5">★★★★★ only</option>
+        <option value="4">★★★★ and above</option>
+        <option value="3">★★★ and above</option>
+      </select>
+    </div>
+    <div id="watched-list"></div>
+  </div>
+
+  <!-- Favorites Page -->
+  <div id="page-favorites" class="page">
+    <h2 style="margin-bottom:16px;">⭐ Favorite Movies</h2>
+    <div id="favorites-list"></div>
+  </div>
+
+  <!-- Watchlist Page -->
+  <div id="page-watchlist" class="page">
+    <h2 style="margin-bottom:16px;">🔖 Want to Watch</h2>
+    <div id="watchlist-list"></div>
+  </div>
+
+</main>
+
+<!-- Movie Modal -->
+<div id="modal-overlay" class="modal-overlay">
+  <div class="modal">
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- Toast notification -->
+<div id="toast" class="toast"></div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
